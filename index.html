@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小星野裝潢｜分工、順序與比價總表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface-2:#f8faf9; --sunk:#eaeeec;
+  --ink:#121815; --ink-2:#3c4742; --muted:#6b7671; --line:#e1e6e3;
+  --brand:#1f5c4b; --brand-ink:#ffffff; --brand-soft:#e3efea;
+  --oak:#b07d4b; --oak-soft:#f5ebdf;
+  --ok:#23855a; --ok-soft:#e2f3ea;
+  --warn:#b9741a; --warn-soft:#fbf0df;
+  --bad:#c2412e; --bad-soft:#fbe6e2;
+  --shadow:0 1px 2px rgba(16,24,20,.05),0 8px 24px rgba(16,24,20,.06);
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:"Manrope","Noto Sans TC",system-ui,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:26px;font-weight:900;letter-spacing:-.01em}
+h2{font-size:18px;font-weight:800}
+h3{font-size:15px;font-weight:700}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.muted{color:var(--muted)} .s{font-size:13px} .xs{font-size:12px}
+
+/* 導覽 */
+.nav{position:fixed;z-index:20;background:var(--surface);display:flex}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;border-radius:12px;text-align:left;transition:background .15s,color .15s}
+.nav button[aria-current="page"]{color:var(--brand);background:var(--brand-soft);font-weight:700}
+.nav .brand{display:none}
+.nav .group-label{display:none}
+@media (min-width:900px){
+  .nav{inset:0 auto 0 0;width:240px;flex-direction:column;gap:4px;padding:24px 16px;border-right:1px solid var(--line);overflow-y:auto}
+  .nav .brand{display:block;padding:0 10px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .nav .group-label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;padding:10px 12px 4px}
+  .nav button{padding:10px 12px;font-size:14px;width:100%}
+  .nav button:hover{background:var(--surface-2);color:var(--ink)}
+  .nav button[aria-current="page"]:hover{background:var(--brand-soft);color:var(--brand)}
+  .main{margin-left:240px}
+}
+@media (max-width:899.98px){
+  .nav{inset:auto 0 0 0;justify-content:space-around;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;flex:1;justify-content:center}
+  .nav button[aria-current="page"]{background:none}
+  .main{padding-bottom:84px}
+}
+.brand .logo{font-size:19px;font-weight:900;color:var(--ink)}
+.brand .tag{font-size:12px;color:var(--muted);margin-top:2px}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 內容容器 */
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px}
+@media (min-width:900px){.wrap{padding:32px 36px 56px}}
+.pagehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.pagehead p{color:var(--muted);font-size:14px;margin-top:4px}
+.view{display:grid;gap:16px}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card.flat{box-shadow:none;border:1px solid var(--line)}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.g2{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.g2{grid-template-columns:1fr 1fr}}
+.g3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* 徽章、提示框、按鈕 */
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--ink-2);white-space:nowrap}
+.pill.brand{background:var(--brand-soft);color:var(--brand)}
+.pill.oak{background:var(--oak-soft);color:var(--oak)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+
+.banner{padding:14px 16px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.banner.brand{background:var(--brand-soft);color:var(--ink)}
+.banner.warn{background:var(--warn-soft);color:var(--ink)}
+.banner.bad{background:var(--bad-soft);color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--brand);color:var(--brand-ink);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.btn.soft{background:var(--brand-soft);color:var(--brand)}
+.btn.line{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.btn.sm{padding:5px 10px;font-size:12px}
+
+/* 統計方塊 */
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .label{font-size:12px;color:var(--muted);font-weight:700}
+.stat .val{font-size:22px;font-weight:900;margin-top:4px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* 進度條 */
+.bar-wrap{height:12px;background:var(--sunk);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar-fill{height:100%;background:var(--brand);border-radius:999px;transition:width .3s,background .3s}
+.bar-fill.over{background:var(--bad)}
+
+/* 表格 */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.num-col{text-align:right;white-space:nowrap}
+.hl-row td{background:var(--brand-soft);font-weight:700}
+
+/* 步驟時間軸 */
+.step-list{display:grid;gap:12px}
+.step-card{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.step-num{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-weight:900;font-size:17px;display:grid;place-items:center;font-family:var(--num)}
+.step-num.oak{background:var(--oak-soft);color:var(--oak)}
+.step-body h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step-body p{margin-top:6px;color:var(--ink-2);font-size:14px}
+.step-tip{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:13px;color:var(--ink-2);border-left:3px solid var(--brand)}
+
+/* 試算輸入 */
+input[type="number"],input[type="text"]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+input[type="number"]{width:110px;text-align:right;font-family:var(--num);font-weight:700}
+input:focus{outline:2px solid var(--brand);border-color:transparent}
+
+/* 複製訊息框 */
+.msg-box{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;white-space:pre-wrap;color:var(--ink-2);margin-top:10px;line-height:1.6}
+
+/* 待辦清單 */
+.todo-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo-row:last-child{border-bottom:0}
+.cb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;flex:none;margin-top:2px;display:grid;place-items:center;transition:all .15s}
+.cb:checked{background:var(--brand);border-color:var(--brand)}
+.cb:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.todo-text.done{text-decoration:line-through;color:var(--muted)}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+ul.clean{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:14px}
+ul.clean li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主導覽">
+  <div class="brand">
+    <div class="logo">小星野裝潢</div>
+    <div class="tag">小星野專案｜入住前總表</div>
+  </div>
+  <div class="group-label">決策核心</div>
+  <button data-tab="overview" aria-current="page">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>總覽＆分工</span>
+  </button>
+  <button data-tab="order">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+    <span>施工順序</span>
+  </button>
+  <button data-tab="compare">
+    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span>報價比價＆試算</span>
+  </button>
+  <div class="group-label">發包執行</div>
+  <button data-tab="vendors">
+    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <span>各工種＆詢價</span>
+  </button>
+  <button data-tab="todo">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>待辦清單</span>
+  </button>
+  <button data-tab="rules">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>合約＆避坑底線</span>
+  </button>
+</nav>
+
+<main class="main">
+  <div class="wrap">
+
+    <!-- 1. 總覽＆分工 -->
+    <section id="tab-overview" class="view">
+      <div class="pagehead">
+        <div>
+          <h1>總覽＆怎麼分工</h1>
+          <p>更新日期：2026/11/28｜預算上限含稅 30 萬｜已定案：客廳選 B 方案（封舊嵌燈＋客廳天花板重刷）＋全室燈具一起做</p>
+        </div>
+        <span class="pill brand">12 月內完工目標</span>
+      </div>
+
+      <div class="banner brand">
+        <div>
+          <strong>一句話結論：全部改找單項最省（含稅中間值約 25.3 萬，比原想全包 44.8 萬省快 20 萬）。</strong><br>
+          你不做木作、不拆牆、不動浴室，只有 5 個工種，直接照下面的分工表發包即可，不需要花十幾萬買統包。
+        </div>
+      </div>
+
+      <div class="g4">
+        <div class="stat">
+          <div class="label">預算上限（含稅）</div>
+          <div class="val n">30.0 萬</div>
+          <div class="sub">20 萬確定，30 萬是天花板</div>
+        </div>
+        <div class="stat">
+          <div class="label">單項全做預估（含稅）</div>
+          <div class="val n" style="color:var(--brand)">25.3 萬</div>
+          <div class="sub">範圍 18.8～32.1 萬（未稅 24.1 萬）</div>
+        </div>
+        <div class="stat">
+          <div class="label">原想全包報價（含稅）</div>
+          <div class="val n" style="color:var(--bad)">44.8 萬</div>
+          <div class="sub">超標 14.8 萬，且缺電器櫃與專迴</div>
+        </div>
+        <div class="stat">
+          <div class="label">詠續目前三項小計</div>
+          <div class="val n" style="color:var(--bad)">39.0 萬</div>
+          <div class="sub">光是櫃＋地板＋油漆就 39 萬（不含水電細清）</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2>5 個工種到底怎麼分工？（直接照這張表找人）</h2>
+          <span class="pill ok">建議：全部找單項</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>工種</th>
+                <th>找誰（首選 → 備選）</th>
+                <th>原想／詠續要給他們嗎？</th>
+                <th class="num-col">單項行情中間值（範圍）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 系統櫃（3 組）</strong><br><span class="xs muted">主臥衣櫃、玄關鞋櫃、電器高櫃</span></td>
+                <td><strong>房的事</strong>（首選）<br>晨昱（備選）</td>
+                <td><span class="pill warn">最多只拿來比價</span><br><span class="xs muted">原想缺電器櫃就 11.6 萬、詠續 18.2 萬都偏貴</span></td>
+                <td class="num-col n"><strong>8.45 萬</strong><br><span class="xs muted">(5.5～11.4 萬)</span></td>
+              </tr>
+              <tr>
+                <td><strong>② 水電＋全室裝燈</strong><br><span class="xs muted">插座、3 條專迴、客廳軌道燈、次主臥燈、走道／中島吊燈</span></td>
+                <td><strong>橘郡水電</strong>（首選）<br>愷昇（備選）</td>
+                <td><span class="pill bad">不找統包</span><br><span class="xs muted">報價單寫明「含進場兩次」即可</span></td>
+                <td class="num-col n"><strong>3.70 萬</strong><br><span class="xs muted">(3.0～4.5 萬，燈具另計)</span></td>
+              </tr>
+              <tr>
+                <td><strong>③ 油漆（B 方案）</strong><br><span class="xs muted">封平客廳舊嵌燈洞＋客廳天花板重刷＋全室局部批土暖白</span></td>
+                <td><strong>採色裝潢</strong>（首選）<br>翊賢（備選）</td>
+                <td><span class="pill bad">絕對要分開找！</span><br><span class="xs muted">原想 9.7 萬、詠續 14 萬，分開找立省 4～8 萬</span></td>
+                <td class="num-col n"><strong>5.60 萬</strong><br><span class="xs muted">(4.3～7.1 萬)</span></td>
+              </tr>
+              <tr>
+                <td><strong>④ 地板（12 坪）</strong><br><span class="xs muted">超耐磨（不要 SPC），含踢腳板收邊</span></td>
+                <td><strong>創奕</strong>（首選）<br>PERGO 汐止（備選）</td>
+                <td><span class="pill bad">分開找較便宜</span><br><span class="xs muted">原想 6.24 萬、詠續 6.8 萬皆偏高</span></td>
+                <td class="num-col n"><strong>5.25 萬</strong><br><span class="xs muted">(4.5～6.0 萬)</span></td>
+              </tr>
+              <tr>
+                <td><strong>⑤ 細清</strong><br><span class="xs muted">全室完工細部清潔（冷氣清洗另約在細清前）</span></td>
+                <td><strong>甲禾居</strong>（首選）<br>以琳（備選）</td>
+                <td><span class="pill bad">絕對要分開找！</span><br><span class="xs muted">原想收 3.5 萬，自己找省 2.4 萬</span></td>
+                <td class="num-col n"><strong>1.10 萬</strong><br><span class="xs muted">(0.6～1.6 萬)</span></td>
+              </tr>
+              <tr class="hl-row">
+                <td colspan="3">單項合計（未稅 24.1 萬 ＋ 5% 營業稅 1.2 萬）</td>
+                <td class="num-col n">25.3 萬 (18.8～32.1 萬)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="xs muted" style="margin-top:10px">※ 燈具本體（軌道燈、臥室主燈、走道／中島吊燈）建議自己挑選購買，請水電師傅統一安裝最透明；不含電子衣櫥、家具家電、冷氣清洗與搬家。</p>
+      </div>
+    </section>
+
+    <!-- 2. 施工順序 -->
+    <section id="tab-order" class="view" hidden>
+      <div class="pagehead">
+        <div>
+          <h1>施工順序（0～7 步）</h1>
+          <p>為什麼燈跟油漆不會打架？因為水電本來就會「進場兩次」：先拉線拆舊燈 → 油漆封洞刷漆 → 最後才裝新燈。</p>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-num oak">0</div>
+          <div class="step-body">
+            <h3>系統櫃先丈量下訂 <span class="pill oak">最早訂、不是最早裝</span></h3>
+            <p>約 <strong>房的事／晨昱</strong> 丈量下訂並出尺寸圖（主臥冷氣下深 39 前拉衣櫃、玄關包柱鞋櫃＋吸塵器格、電器高櫃）。同時問管理室施工申請與保護規定。</p>
+            <div class="step-tip">📌 為什麼最早？工廠備料要時間，而且水電要照系統櫃的圖決定「櫃內插座」拉在哪裡。</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>水電第 1 次進場（拉線＋拆舊燈） <span class="pill brand">約 1～2 天</span></h3>
+            <p>拉所有牆面插座、3 條專用迴路（電器櫃 2 條＋次臥電子衣櫥 1 條）、櫃子內預留電線，以及<strong>客廳軌道燈、次臥與主臥燈具、走道／中島吊燈</strong>的預留電線；<strong>把客廳不要的舊嵌燈拆掉</strong>。</p>
+            <div class="step-tip">📌 記得在報價單寫明「包含第 2 次進場裝面板與全室新燈」，避免第二次被多收出車費。</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>油漆進場（B 方案：封洞＋客廳天花板＋全室牆面） <span class="pill brand">約 3～4 天</span></h3>
+            <p>① 先把客廳拆掉的<strong>舊嵌燈洞封平補土</strong> → ② 客廳天花板重刷（消除封洞色差）→ ③ 全室牆面局部批土、1 道底漆＋2 道面漆（全室暖白，蓋掉橘／粉／綠牆）。</p>
+            <div class="step-tip">📌 這時還沒裝系統櫃也沒鋪地板，保護最簡單、工資最省；叫師傅留一小桶餘漆方便之後點補。</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>系統櫃進場安裝 <span class="pill brand">約 1～2 天</span></h3>
+            <p>把主臥衣櫃、玄關鞋櫃、電器高櫃定位鎖好。</p>
+            <div class="step-tip">📌 <strong>防呆提醒</strong>：櫃子底下的「踢腳板」先不要裝死，等第 5 步地板鋪好再裝，收邊才會漂亮。</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>水電第 2 次進場（全室裝燈＋裝插座面板） <span class="pill brand">約 0.5～1 天</span></h3>
+            <p>把所有開關插座面板（含櫃子裡的插座）裝上去，並一次安裝<strong>客廳軌道燈、次臥燈、主臥燈、走道／中島吊燈</strong>，全部通電測試。</p>
+            <div class="step-tip">📌 新燈是直接鎖在天花板接預留電線，<strong>不會破壞油漆</strong>，不用重刷！</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>地板進場鋪設（12 坪超耐磨） <span class="pill brand">約 1～2 天</span></h3>
+            <p>鋪設 12 坪超耐磨地板（AC4、8 mm 抗潮款、2 mm 防潮靜音墊直鋪磁磚），伸縮縫用踢腳板收邊。</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num oak">6</div>
+          <div class="step-body">
+            <h3>收尾小補漆＋冷氣清洗 <span class="pill oak">有需要才做</span></h3>
+            <p>如果搬系統櫃或裝地板不小心敲到牆角，用油漆師傅留下的漆自己點補一下即可。若要洗冷氣，記得排在細清之前。</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num oak">7</div>
+          <div class="step-body">
+            <h3>細清 → 家電家具進場 → 入住（貓最後進） <span class="pill ok">完工交屋</span></h3>
+            <p>甲禾居／以琳細清完成後，再排電子衣櫥與家具送貨；通風確認無刺鼻味再帶貓入住。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 報價比價＆互動試算 -->
+    <section id="tab-compare" class="view" hidden>
+      <div class="pagehead">
+        <div>
+          <h1>報價比價＆互動試算</h1>
+          <p>把你問到的實際報價填進右邊欄位，系統會自動重算含稅總價與 30 萬上限差距（自動儲存，重開網頁不會不見）。</p>
+        </div>
+        <button class="btn line sm" id="btn-reset-calc">重設回單項中間值</button>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2>目前總價試算（對照 30 萬含稅上限）</h2>
+          <span id="calc-badge" class="pill ok">在預算內</span>
+        </div>
+        <div class="g3">
+          <div class="stat">
+            <div class="label">未稅合計</div>
+            <div class="val n" id="sum-pretax">$0</div>
+          </div>
+          <div class="stat">
+            <div class="label">營業稅（5%）</div>
+            <div class="val n" id="sum-tax">$0</div>
+          </div>
+          <div class="stat">
+            <div class="label">含稅總價（上限 30 萬）</div>
+            <div class="val n" id="sum-total">$0</div>
+            <div class="sub" id="sum-diff">距離 30 萬上限...</div>
+          </div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="budget-bar" style="width:0%"></div></div>
+        <div class="xs muted" style="display:flex;justify-content:space-between">
+          <span>$0</span><span>20 萬（確定預算）</span><span>30 萬（含稅上限）</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2>原想 vs. 詠續 vs. 單項行情 逐項比較</h2>
+          <span class="xs muted">單位：新台幣（元）</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th class="num-col">原想報價</th>
+                <th class="num-col">詠續報價</th>
+                <th class="num-col">單項行情中間值</th>
+                <th class="num-col">你的試算金額（可修改）</th>
+              </tr>
+            </thead>
+            <tbody id="calc-tbody"></tbody>
+          </table>
+        </div>
+        <div class="banner warn" style="margin-top:14px">
+          <div>
+            <strong>為什麼原想全包會高達 44.8 萬？</strong><br>
+            除了油漆（9.76 萬）和清潔（3.5 萬）比單項貴一截之外，還多了 <strong>管理費 50,000＋洗碗機改裝 5,438＋運費 5,500＋雜項稅金</strong>，而且報價單裡還<strong>漏掉電器高櫃和全部專用迴路</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 各工種規格＆廠商 -->
+    <section id="tab-vendors" class="view" hidden>
+      <div class="pagehead">
+        <div>
+          <h1>各工種規格、廠商與詢價訊息</h1>
+          <p>所有推薦廠商皆已核對合法公司登記（有統一編號）；點「複製詢價訊息」就能直接貼進 LINE 約丈量。</p>
+        </div>
+      </div>
+
+      <div class="g2">
+        <!-- 系統櫃 -->
+        <div class="card">
+          <div class="cardhead">
+            <h2>① 系統櫃（只做 3 組）</h2>
+            <span class="pill brand">中間值 8.45 萬</span>
+          </div>
+          <ul class="clean">
+            <li><strong>主臥衣櫃</strong>：冷氣下方樑下、寬 220、深約 39、<strong>平開門＋前拉式伸縮吊衣桿</strong></li>
+            <li><strong>玄關包柱鞋櫃</strong>：寬 145、高 257.6、下懸空 15、中間開放平台（燈條）、吸塵器格（放 Dyson V12）、柱前門做全身鏡</li>
+            <li><strong>電器高櫃</strong>：冰箱右側、寬 60、樑下 227.7～頂 257.9</li>
+            <li><strong>共同規格</strong>：E1 板、背板防潮 V313、全部緩衝靜音五金、養貓不用按壓門</li>
+          </ul>
+          <p class="s" style="margin-top:10px">
+            <strong>首選</strong>：房的事（統編 68619281，Google 4.9／79，蘆洲）<br>
+            <strong>備選</strong>：晨昱（統編 60041450）
+          </p>
+          <div class="msg-box" id="msg-cab">您好，我們在基隆社區高樓層（有電梯）要做 3 組系統櫃，想約免費丈量與書面報價：
+1. 主臥衣櫃：冷氣下樑下，寬約 220、深約 39，平開門＋前拉式伸縮吊衣桿。
+2. 玄關包柱鞋櫃：寬約 145、高 257.6，下懸空 15、中段開放平台、含 Dyson V12 吸塵器格與門片全身鏡。
+3. 廚房電器高櫃：冰箱旁寬約 60、到天花板 257.9。
+板材希望 E1、V313 防潮背板、緩衝五金、不用按壓門（有養貓）。請問基隆是否收車馬費？報價單煩請逐項列單價、含稅發票、工期（下訂到安裝幾天）與保固年限，謝謝！</div>
+          <div style="margin-top:10px"><button class="btn soft sm" onclick="copyMsg('msg-cab')">複製系統櫃詢價訊息</button></div>
+        </div>
+
+        <!-- 水電與燈 -->
+        <div class="card">
+          <div class="cardhead">
+            <h2>② 水電＋全室裝燈（進場兩次）</h2>
+            <span class="pill brand">中間值 3.7 萬</span>
+          </div>
+          <ul class="clean">
+            <li><strong>專用迴路（3 條）</strong>：電器櫃 2 條（微波爐、電鍋＋咖啡機）、次臥 LG 電子衣櫥 1 條</li>
+            <li><strong>一般插座</strong>：電視左右 2、廚房 1、鞋櫃 2（中層＋吸塵器格）、次臥床頭 2、工作房兩桌各 2</li>
+            <li><strong>全室燈具</strong>：拆客廳舊嵌燈＋裝<strong>客廳軌道燈、次臥主燈、主臥主燈、走道／中島吊燈</strong>（衣櫃上方不做間接光）</li>
+            <li><strong>不做</strong>：洗碗機專迴＆排水、沙發插座、網路線</li>
+          </ul>
+          <p class="s" style="margin-top:10px">
+            <strong>首選</strong>：橘郡水電（統編 92528536，Google 5.0／73）<br>
+            <strong>備選</strong>：愷昇（統編 85215875）
+          </p>
+          <div class="msg-box" id="msg-elec">您好，基隆社區高樓層中古屋要新增插座、專用迴路與全室裝燈，想約場勘報價：
+1. 專用迴路 3 條：電器櫃 2 條、次臥電子衣櫥 1 條（110V 獨立開關）。
+2. 插座新增：電視牆、廚房、鞋櫃內 2 處、次臥床頭、主臥兩張工作桌。
+3. 燈具：客廳拆舊嵌燈並改裝軌道燈＋次臥／主臥主燈＋走道／中島吊燈（燈具我們可自備或請您報價）。
+因中間會穿插油漆與系統櫃，請問報價是否包含「第 1 次拉線拆舊燈＋第 2 次裝面板與全部新燈」？煩請提供逐項單價、含稅發票與保固，謝謝！</div>
+          <div style="margin-top:10px"><button class="btn soft sm" onclick="copyMsg('msg-elec')">複製水電詢價訊息</button></div>
+        </div>
+
+        <!-- 油漆 -->
+        <div class="card">
+          <div class="cardhead">
+            <h2>③ 油漆（B 方案：封洞＋客廳天花板）</h2>
+            <span class="pill brand">中間值 5.6 萬</span>
+          </div>
+          <ul class="clean">
+            <li><strong>已定案 B 方案</strong>：客廳拆掉的舊嵌燈洞封平補土＋客廳天花板重刷（避免色差）</li>
+            <li><strong>全室牆面</strong>：局部批土（修補裂縫與接縫）＋1 道底漆＋2 道面漆（單色暖白，蓋掉原本橘／粉／綠牆）</li>
+            <li><strong>臥室天花板</strong>：維持原狀不刷（省預算）</li>
+            <li><strong>保固要求</strong>：異材質接縫補土切溝貼網，1 年內同位置再裂免費修補</li>
+          </ul>
+          <p class="s" style="margin-top:10px">
+            <strong>首選</strong>：採色裝潢工程行（統編 92767162，基隆中正區，Google 5.0／48）<br>
+            <strong>備選</strong>：翊賢（統編 18297399，基隆安樂區，Google 4.8／36）
+          </p>
+          <div class="msg-box" id="msg-paint">您好，基隆社區高樓層兩房（室內約 12～13 坪空屋），想約免費估價：
+1. 客廳天花板：原本幾顆舊嵌燈會拆掉，需要封洞補平並重刷客廳天花板（臥室天花板不刷）。
+2. 全室牆面：現況有橘、粉、綠色，想全室改刷單一暖白色（局部批土補裂縫＋1 底 2 面）。
+請問估價可否分別提供「國產乳膠漆（得利／立邦）」與「水泥漆」兩種報價？並請註明保護工程、封嵌燈洞費用、工期天數、含稅發票與裂縫保固，謝謝！</div>
+          <div style="margin-top:10px"><button class="btn soft sm" onclick="copyMsg('msg-paint')">複製油漆詢價訊息</button></div>
+        </div>
+
+        <!-- 地板與細清 -->
+        <div class="card">
+          <div class="cardhead">
+            <h2>④ 地板（12 坪）＆ ⑤ 細清</h2>
+            <span class="pill brand">地板 5.25 萬｜細清 1.1 萬</span>
+          </div>
+          <h3 style="margin-top:4px">地板規格（不要 SPC，選超耐磨）</h3>
+          <ul class="clean">
+            <li>面積約 12 坪，AC4 等級、8 mm 抗潮款、2 mm 防潮靜音墊直鋪磁磚，含踢腳板收邊</li>
+            <li><strong>首選</strong>：創奕（統編 52458653，汐止）｜<strong>備選</strong>：PERGO 汐止</li>
+          </ul>
+          <div class="msg-box" id="msg-floor">您好，基隆社區高樓層，地面為現有磁磚直鋪，面積約 12 坪，想詢問超耐磨木地板（AC4、8mm 抗潮款、含防潮靜音墊與踢腳板收邊，不需要 SPC）連工帶料每坪單價、施工天數、含稅發票與保固，請問何時方便丈量？謝謝！</div>
+          <div style="margin-top:10px;margin-bottom:16px"><button class="btn soft sm" onclick="copyMsg('msg-floor')">複製地板詢價訊息</button></div>
+
+          <h3 style="border-top:1px solid var(--line);padding-top:12px">細清（完工最後一步）</h3>
+          <ul class="clean">
+            <li><strong>首選</strong>：甲禾居（服務基隆、不收訂金）｜<strong>備選</strong>：以琳（基隆暖暖，統編 92600889）</li>
+            <li>提醒：細清通常不含洗冷氣，要洗冷氣請排在細清前一天。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 待辦清單 -->
+    <section id="tab-todo" class="view" hidden>
+      <div class="pagehead">
+        <div>
+          <h1>待辦清單（可打勾自動存檔）</h1>
+          <p>只列「入住前」真正要處理的決策與行動，打勾會自動記在你的瀏覽器裡。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2>新增待辦</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" id="new-todo-input" placeholder="輸入新的待辦事項..." style="flex:1;min-width:200px">
+          <button class="btn" id="btn-add-todo">加入</button>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="cardhead">
+            <h2>🔥 本週馬上做</h2>
+            <span class="pill bad">最急迫</span>
+          </div>
+          <div id="todo-urgent"></div>
+        </div>
+        <div class="card">
+          <div class="cardhead">
+            <h2>📌 還沒決定的小細節</h2>
+            <span class="pill warn">丈量前確認</span>
+          </div>
+          <div id="todo-decide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 合約與避坑底線 -->
+    <section id="tab-rules" class="view" hidden>
+      <div class="pagehead">
+        <div>
+          <h1>合約、付款與管理室底線</h1>
+          <p>不管最後簽哪一家單項廠商，這 6 條沒寫進報價單或合約裡就先不要付錢。</p>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="cardhead">
+            <h2>簽約 6 大底線</h2>
+            <span class="pill bad">少一條都不簽</span>
+          </div>
+          <ul class="clean">
+            <li><strong>一定要有統一編號</strong>：拒絕無登記、臉書簡體字廣告。</li>
+            <li><strong>逐項寫單價與數量</strong>：拒絕整批寫「一式」不透明。</li>
+            <li><strong>付款分期</strong>：訂金最多 <strong>30～40%</strong>（絕不接受簽約付 70%），留 10～20% 驗收尾款。</li>
+            <li><strong>含稅並開統一發票</strong>：事前確認報價是未稅還是含稅。</li>
+            <li><strong>工期與保固寫進紙本</strong>：明確完工日、驗收後至少保固 1 年。</li>
+            <li><strong>追加先書面同意</strong>：未經 LINE 或書面同意的追加一概不認帳。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="cardhead">
+            <h2>管理室與社區規定提醒</h2>
+            <span class="pill warn">需再確認</span>
+          </div>
+          <ul class="clean">
+            <li><strong>說法矛盾待核對</strong>：11/12 管理員口頭說「超過一週才要做電梯走廊保護」；11/16 詠續說「施工約 2 週要申請、保證金 5 萬（會退）、保護工程 1 萬多」。</li>
+            <li><strong>解法</strong>：開工前直接問管理室總幹事，確認「分開單項進場（每項 1～4 天）」要不要申請、要不要做電梯保護與繳保證金。</li>
+            <li><strong>時間門檻</strong>：目標 12 月內完工，最晚 2027/2/5 除夕前入住；系統櫃備料最久，建議 12/1 前完成下訂。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast" id="toast">已複製到剪貼簿！</div>
+
+<script>
+// 分頁切換
+const navBtns = document.querySelectorAll('.nav button');
+const tabs = document.querySelectorAll('main section[id^="tab-"]');
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    navBtns.forEach(b => b.setAttribute('aria-current', b === btn ? 'page' : 'false'));
+    tabs.forEach(t => t.hidden = t.id !== 'tab-' + target);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+// 複製訊息
+function copyMsg(id) {
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(() => showToast('已複製！直接貼到 LINE 給廠商即可'));
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// 報價比價與互動試算
+const DEFAULT_ITEMS = [
+  { id:'cab_shoe', name:'系統櫃｜玄關包柱鞋櫃', yuan:32000, yong:28000, mid:26500, val:26500 },
+  { id:'cab_elec', name:'系統櫃｜電器高櫃', yuan:null, yong:28000, mid:10500, val:10500 },
+  { id:'cab_ward', name:'系統櫃｜主臥冷氣下衣櫃', yuan:84000, yong:126000, mid:47500, val:47500 },
+  { id:'elec', name:'水電＋全室裝燈工資（含進場兩次）', yuan:52550, yong:null, mid:37000, val:37000 },
+  { id:'paint', name:'油漆（B 方案：封舊嵌燈＋客廳天花板＋全室暖白）', yuan:97600, yong:140000, mid:56000, val:56000 },
+  { id:'floor', name:'地板（12 坪超耐磨＋踢腳板收邊）', yuan:62400, yong:68000, mid:52500, val:52500 },
+  { id:'clean', name:'細清（完工全室清潔）', yuan:35000, yong:null, mid:11000, val:11000 },
+  { id:'lights', name:'全室燈具本體（軌道燈／臥室燈／吊燈，另計）', yuan:null, yong:null, mid:12000, val:12000 }
+];
+const CALC_KEY = 'xingye_calc_v1';
+
+function loadCalc() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CALC_KEY));
+    if (saved) return DEFAULT_ITEMS.map(it => ({ ...it, val: saved[it.id] ?? it.val }));
+  } catch(e){}
+  return DEFAULT_ITEMS.map(it => ({ ...it }));
+}
+let calcItems = loadCalc();
+
+function fmt(v) { return v == null ? '—' : '$' + Number(v).toLocaleString('zh-TW'); }
+
+function renderCalc() {
+  const tbody = document.getElementById('calc-tbody');
+  tbody.innerHTML = '';
+  calcItems.forEach((it, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${it.name}</strong></td>
+      <td class="num-col n muted">${fmt(it.yuan)}</td>
+      <td class="num-col n muted">${fmt(it.yong)}</td>
+      <td class="num-col n">${fmt(it.mid)}</td>
+      <td class="num-col"><input type="number" step="500" min="0" value="${it.val}" data-idx="${idx}"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const i = Number(e.target.dataset.idx);
+      calcItems[i].val = Math.max(0, Number(e.target.value) || 0);
+      saveCalc();
+      updateTotals();
+    });
+  });
+  updateTotals();
+}
+
+function saveCalc() {
+  const map = {};
+  calcItems.forEach(it => map[it.id] = it.val);
+  localStorage.setItem(CALC_KEY, JSON.stringify(map));
+}
+
+function updateTotals() {
+  const pretax = calcItems.reduce((s, it) => s + (Number(it.val) || 0), 0);
+  const tax = Math.round(pretax * 0.05);
+  const total = pretax + tax;
+  const limit = 300000;
+  const diff = limit - total;
+
+  document.getElementById('sum-pretax').textContent = fmt(pretax);
+  document.getElementById('sum-tax').textContent = fmt(tax);
+  document.getElementById('sum-total').textContent = fmt(total);
+
+  const badge = document.getElementById('calc-badge');
+  const diffEl = document.getElementById('sum-diff');
+  const bar = document.getElementById('budget-bar');
+  const pct = Math.min(100, Math.round((total / limit) * 100));
+  bar.style.width = pct + '%';
+
+  if (diff >= 0) {
+    badge.className = 'pill ok';
+    badge.textContent = '在 30 萬上限內';
+    diffEl.textContent = '距離 30 萬上限還剩 ' + fmt(diff);
+    bar.classList.remove('over');
+  } else {
+    badge.className = 'pill bad';
+    badge.textContent = '超出預算 ' + fmt(-diff);
+    diffEl.textContent = '已超過 30 萬上限 ' + fmt(-diff);
+    bar.classList.add('over');
+  }
+}
+
+document.getElementById('btn-reset-calc').addEventListener('click', () => {
+  localStorage.removeItem(CALC_KEY);
+  calcItems = DEFAULT_ITEMS.map(it => ({ ...it }));
+  renderCalc();
+  showToast('已重設為單項行情中間值');
+});
+renderCalc();
+
+// 待辦清單
+const TODO_KEY = 'xingye_todo_v1';
+const DEFAULT_TODOS = [
+  { id:'t1', group:'urgent', text:'傳訊息約油漆（採色、翊賢）到府看客廳嵌燈封洞＋牆面估價', done:false },
+  { id:'t2', group:'urgent', text:'傳訊息約水電（橘郡、愷昇）場勘插座、3 條專迴與全室裝燈', done:false },
+  { id:'t3', group:'urgent', text:'傳訊息約系統櫃（房的事、晨昱）丈量 3 組櫃子（目標 12/1 前下訂）', done:false },
+  { id:'t4', group:'urgent', text:'傳訊息約地板（創奕、PERGO 汐止）看 12 坪超耐磨報價', done:false },
+  { id:'t5', group:'urgent', text:'再問一次管理室：單項分開進場要不要申請、繳 5 萬保證金與做電梯保護', done:false },
+  { id:'t6', group:'decide', text:'確認客廳天花板有幾顆舊嵌燈要封平（拍照給油漆師傅）', done:false },
+  { id:'t7', group:'decide', text:'決定原深咖啡色踢腳板留或換、廚房綠牆留或不刷', done:false },
+  { id:'t8', group:'decide', text:'決定地板底材選 HDF 還是海島型超耐磨', done:false },
+  { id:'t9', group:'decide', text:'決定電視用落地電視櫃還是壁掛（影響插座高度 30 或 110 cm）', done:false },
+  { id:'t10', group:'decide', text:'挑選客廳軌道燈、次臥與主臥主燈、走道／中島吊燈款式', done:false }
+];
+
+function loadTodos() {
+  try {
+    const s = JSON.parse(localStorage.getItem(TODO_KEY));
+    if (Array.isArray(s) && s.length) return s;
+  } catch(e){}
+  return DEFAULT_TODOS.map(t => ({ ...t }));
+}
+let todos = loadTodos();
+
+function renderTodos() {
+  const u = document.getElementById('todo-urgent');
+  const d = document.getElementById('todo-decide');
+  u.innerHTML = ''; d.innerHTML = '';
+  todos.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'todo-row';
+    row.innerHTML = `
+      <input type="checkbox" class="cb" ${t.done ? 'checked' : ''} data-id="${t.id}">
+      <div class="todo-text ${t.done ? 'done' : ''}">${t.text}</div>
+    `;
+    (t.group === 'urgent' ? u : d).appendChild(row);
+  });
+  document.querySelectorAll('#tab-todo .cb').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const item = todos.find(x => x.id === e.target.dataset.id);
+      if (item) { item.done = e.target.checked; localStorage.setItem(TODO_KEY, JSON.stringify(todos)); renderTodos(); }
+    });
+  });
+}
+
+document.getElementById('btn-add-todo').addEventListener('click', () => {
+  const inp = document.getElementById('new-todo-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  todos.unshift({ id: 'u_' + Date.now(), group: 'urgent', text: txt, done: false });
+  localStorage.setItem(TODO_KEY, JSON.stringify(todos));
+  inp.value = '';
+  renderTodos();
+  showToast('已加入本週待辦');
+});
+renderTodos();
+</script>
+</body>
+</html>
