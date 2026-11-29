@@ -395,8 +395,8 @@ ul.clean li{margin-bottom:4px}
 
       <div class="card">
         <div class="cardhead">
-          <h2>原想 vs. 詠續 vs. 單項行情 逐項比較</h2>
-          <span class="xs muted">單位：新台幣（元）</span>
+          <h2>原想 vs. 詠續 vs. Ex 伊克思 vs. 單項行情 逐項比較</h2>
+          <span class="xs muted">單位：新台幣（元，未稅）｜系統櫃已優先帶入 Ex 伊克思實際報價</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -405,6 +405,7 @@ ul.clean li{margin-bottom:4px}
                 <th>項目</th>
                 <th class="num-col">原想報價</th>
                 <th class="num-col">詠續報價</th>
+                <th class="num-col">Ex 伊克思 (11/29)</th>
                 <th class="num-col">單項行情中間值</th>
                 <th class="num-col">你的試算金額（可修改）</th>
               </tr>
@@ -667,18 +668,19 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-// 報價比價與互動試算
+// 報價比價與互動試算（系統櫃優先帶入 11/29 Ex 伊克思實際報價；電器櫃可改 0 試算）
 const DEFAULT_ITEMS = [
-  { id:'cab_shoe', name:'系統櫃｜玄關包柱鞋櫃', yuan:32000, yong:28000, mid:26500, val:26500 },
-  { id:'cab_elec', name:'系統櫃｜電器高櫃', yuan:null, yong:28000, mid:10500, val:10500 },
-  { id:'cab_ward', name:'系統櫃｜主臥冷氣下衣櫃', yuan:84000, yong:126000, mid:47500, val:47500 },
-  { id:'elec', name:'水電＋全室裝燈工資（含進場兩次）', yuan:52550, yong:null, mid:37000, val:37000 },
-  { id:'paint', name:'油漆（B 方案：封舊嵌燈＋客廳天花板＋全室暖白）', yuan:97600, yong:140000, mid:56000, val:56000 },
-  { id:'floor', name:'地板（12 坪超耐磨＋踢腳板收邊）', yuan:62400, yong:68000, mid:52500, val:52500 },
-  { id:'clean', name:'細清（完工全室清潔）', yuan:35000, yong:null, mid:11000, val:11000 },
-  { id:'lights', name:'全室燈具本體（軌道燈／臥室燈／吊燈，另計）', yuan:null, yong:null, mid:12000, val:12000 }
+  { id:'cab_shoe', name:'系統櫃｜玄關包柱鞋櫃（含鏡/燈/活格/插座）', yuan:32000, yong:28000, ex:43400, mid:26500, val:43400 },
+  { id:'cab_elec', name:'系統櫃｜電器高櫃（改買現成可填 0）', yuan:null, yong:28000, ex:23150, mid:10500, val:23150 },
+  { id:'cab_ward', name:'系統櫃｜主臥對面牆衣櫃（H240、BLUM）', yuan:84000, yong:126000, ex:52100, mid:47500, val:52100 },
+  { id:'cab_ship', name:'系統櫃｜運費＋垃圾處理', yuan:5500, yong:null, ex:6500, mid:5000, val:6500 },
+  { id:'elec', name:'水電＋全室裝燈工資（含進場兩次）', yuan:52550, yong:null, ex:null, mid:37000, val:37000 },
+  { id:'paint', name:'油漆（全室牆面＋全室天花板含封洞）', yuan:97600, yong:140000, ex:null, mid:62000, val:62000 },
+  { id:'floor', name:'地板（12 坪歐系超耐磨＋踢腳板收邊）', yuan:62400, yong:68000, ex:null, mid:54000, val:54000 },
+  { id:'clean', name:'細清（完工全室清潔）', yuan:35000, yong:null, ex:null, mid:11000, val:11000 },
+  { id:'lights', name:'全室燈具本體（軌道燈／吸頂燈／吊燈，另計）', yuan:null, yong:null, ex:null, mid:12000, val:12000 }
 ];
-const CALC_KEY = 'xingye_calc_v1';
+const CALC_KEY = 'xingye_calc_v2';
 
 function loadCalc() {
   try {
@@ -700,7 +702,8 @@ function renderCalc() {
       <td><strong>${it.name}</strong></td>
       <td class="num-col n muted">${fmt(it.yuan)}</td>
       <td class="num-col n muted">${fmt(it.yong)}</td>
-      <td class="num-col n">${fmt(it.mid)}</td>
+      <td class="num-col n" style="color:var(--brand);font-weight:700">${fmt(it.ex)}</td>
+      <td class="num-col n muted">${fmt(it.mid)}</td>
       <td class="num-col"><input type="number" step="500" min="0" value="${it.val}" data-idx="${idx}"></td>
     `;
     tbody.appendChild(tr);
